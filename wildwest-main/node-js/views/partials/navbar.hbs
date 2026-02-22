@@ -1,0 +1,22 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="/" class="navbar-logo">The Wild West</a>
+
+    <ul class="navbar-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/comments">Comments</a></li>
+
+      {{#if users}}
+        <li><a href="/comment/new">New Comment</a></li>
+        <li class="user-info">
+          <a href="/api/user/profile/{{users}}">Logged in as <strong>{{users}}</strong></a>
+        </li>
+        <li><a href="/api/user/edit/profile" class="edit-profile-btn">Edit Profile</a></li>
+        <li><a href="/api/auth/logout" class="logout-btn">Logout</a></li>
+      {{else}}
+        <li><a href="/api/auth/register">Register</a></li>
+        <li><a href="/api/auth/login" class="login-btn">Login</a></li>
+      {{/if}}
+    </ul>
+  </div>
+</nav>

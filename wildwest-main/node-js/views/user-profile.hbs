@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{user.display_name}}'s Profile</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+{{> navbar}}
+
+<main class="main-content">
+  <section class="user-profile">
+    <div class="profile-header">
+      <h1 style="color: {{user.name_color}}">{{user.display_name}}</h1>
+      <p class="username">@{{user.username}}</p>
+      <p class="joined-date">Joined on {{user.created_at}}</p>
+    </div>
+
+    <div class="user-comments">
+      <h2>Comments by {{user.display_name}}</h2>
+
+      {{#if comments.length}}
+        <ul class="comment-list">
+          {{#each comments}}
+            <li class="comment-item">
+              <h3 class="comment-title">{{this.title}}</h3>
+              <p class="comment-content">{{this.content}}</p>
+                <p class="comment-meta">Posted by <a href="/api/user/profile/{{this.author}}" class="comment-author" style="color: {{this.name_color}}; text-decoration: none;"><strong>{{this.author_display}}</strong></a></p>
+            </li>
+          {{/each}}
+        </ul>
+
+        <div class="pagination">
+          {{#if hasPrev}}
+            <a href="?page={{prevPage}}" class="btn">Previous</a>
+          {{/if}}
+          <span>Page {{currentPage}} of {{totalPages}}</span>
+          {{#if hasNext}}
+            <a href="?page={{nextPage}}" class="btn">Next</a>
+          {{/if}}
+        </div>
+
+      {{else}}
+        <p class="no-comments">This user hasn't posted any comments yet.</p>
+      {{/if}}
+    </div>
+  </section>
+</main>
+
+{{> footer}}
+</body>
+</html>

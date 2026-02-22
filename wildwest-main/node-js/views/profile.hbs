@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  
+{{> navbar}}
+
+<main class="main-content">
+  <section class="form-section">
+    <h1>My Profile</h1>
+    <strong>Howdy, {{users}}</strong>
+    <p class="subtitle">Update your account details and personalize your presence on the frontier!</p>
+
+    <form action="/api/user/edit/profile" method="POST" class="auth-form">
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" value="{{user.email}}" required placeholder="Enter your email">
+
+      <label for="username">Account Name:</label>
+      <input type="text" id="username" name="username" value="{{user.username}}" required placeholder="Your account name">
+
+      <label for="password">New Password (leave blank to keep current):</label>
+      <input type="password" id="password" name="password" placeholder="Enter a new password">
+
+      <label for="display_name">Display Name:</label>
+      <input
+        type="text"
+        id="display_name"
+        name="display_name"
+        value="{{user.display_name}}"
+        placeholder="Shown publicly (leave blank to use account name)"
+      >
+
+      <label for="name_color">Name Color (Hex Code):</label>
+      <input
+        type="text"
+        id="name_color"
+        name="name_color"
+        value="{{user.name_color}}"
+        placeholder="#000000"
+        pattern="^#([0-9A-Fa-f]{6})$"
+        title="Enter a valid hex color code, e.g., #ff0000"
+      >
+
+      <button type="submit" class="btn">Save Changes</button>
+    </form>
+
+    <div class="info-section" style="margin-top: 25px; text-align: left;">
+      <strong>Account Guidelines:</strong>
+      <ul>
+        <li><strong>Email and Account Name:</strong> Must be <em>unique</em>. No one else can use them.</li>
+        <li><strong>Display Name:</strong> Can be anything you want; it’s shown publicly.</li>
+        <li><strong>Password Requirements:</strong>
+          <ul>
+            <li>At least 8 characters long</li>
+            <li>At least one uppercase letter</li>
+            <li>At least one lowercase letter</li>
+            <li>At least one number</li>
+            <li>At least one special character</li>
+          </ul>
+        </li>
+        <li><strong>Name Color (Hex Code):</strong> Enter a 6-digit hex code starting with <code>#</code>. First two digits = Red, next two = Green, last two = Blue. Example: <code>#ff0000</code> is bright red.</li>
+      </ul>
+    </div>
+
+  </section>
+</main>
+
+{{> footer}}
+
+
+</body>
+</html>

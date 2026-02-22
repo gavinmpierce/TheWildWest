@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+{{> navbar}}
+
+<main class="main-content">
+  <section class="form-section">
+    <h1>Create an Account</h1>
+    <p class="subtitle">Join the Wild West frontier and start sharing your stories!</p>
+
+    <form action="/api/auth/register" method="POST" class="auth-form">
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email" required placeholder="Enter your email">
+
+  <label for="username">Name:</label>
+  <input type="text" id="username" name="username" required placeholder="Enter your name">
+
+  <label for="password">Password:</label>
+  <input type="password" id="password" name="password" required placeholder="Enter your password">
+
+  <label for="display_name">Display Name (optional):</label>
+  <input
+    type="text"
+    id="display_name"
+    name="display_name"
+    placeholder="Shown publicly (leave blank to use username)"
+  >
+
+  <button type="submit" class="btn">Register</button>
+  </form>
+
+
+    <p class="alt-link">
+      Already have an account? <a href="/api/auth/login">Login here</a>.
+    </p>
+    <div>
+    <strong>Account Guidelines:</strong>
+      <ul>
+        <li><strong>Email and Account Name:</strong> Must be <em>unique</em>. No one else can use them.</li>
+        <li><strong>Display Name:</strong> Can be anything you want; it’s shown publicly.</li>
+        <li><strong>Password Requirements:</strong>
+          <ul>
+            <li>At least 8 characters long</li>
+            <li>At least one uppercase letter</li>
+            <li>At least one lowercase letter</li>
+            <li>At least one number</li>
+            <li>At least one special character</li>
+          </ul>
+        </li>
+      </ul>
+  </div>
+  </section>
+</main>
+
+{{> footer}}
+</body>
+</html>

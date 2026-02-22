@@ -1,0 +1,29 @@
+{
+  "name": "wildwest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gavinmpierce/wildwest.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/gavinmpierce/wildwest/issues"
+  },
+  "homepage": "https://github.com/gavinmpierce/wildwest#readme",
+  "dependencies": {
+    "argon2": "^0.44.0",
+    "better-sqlite3": "^12.5.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "hbs": "^4.2.0",
+    "nodemailer": "^7.0.11",
+    "socket.io": "^4.8.1"
+  }
+}
